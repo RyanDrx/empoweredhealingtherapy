@@ -11,6 +11,8 @@ This repository is an Astro site for Empowered Healing Counseling. The canonical
 - Build: `npm run build`
 - Preview build: `npm run preview`
 - Format: `npm run format`
+- Test: `npm test` runs the node:test suites under `netlify/lib/` (Node 22+ strips the types itself). There are no tests for the pages or components.
+- Typecheck the Netlify function: `npm run typecheck`
 
 Use the root directory for all commands.
 
@@ -27,6 +29,7 @@ Use the root directory for all commands.
 - `public/llms.txt` gives AI agents a concise public-facing map of important pages and content boundaries.
 - `astro.config.mjs` contains Astro integrations and the Netlify CMS collection schema.
 - `netlify.toml` contains deployment settings.
+- `netlify/functions/on-deploy.mts` runs after each production deploy and submits changed sitemap pages to IndexNow; `netlify/lib/indexnow.ts` holds the logic and its tests.
 
 ## Content Rules
 
@@ -49,3 +52,9 @@ When adding or renaming CMS fields, update:
 ## Deployment Notes
 
 Netlify builds from the repository root and publishes `dist/`. The Node version is set in `netlify.toml` and `.nvmrc`.
+
+### Environment variables
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `INDEXNOW_KEY` | unset (IndexNow skipped) | 8 to 128 letters, digits or dashes, made once with `openssl rand -hex 16`, set on the Netlify site only. The build writes `/<key>.txt`; `netlify/functions/on-deploy.mts` submits changed sitemap pages to IndexNow after each production deploy, comparing ETags kept in the `indexnow` Netlify Blobs store. |

@@ -14,7 +14,9 @@
 		"start": "astro dev",
 		"build": "astro build",
 		"preview": "astro preview",
-		"format": "npx prettier -w ."
+		"format": "npx prettier -w .",
+		"test": "node --test netlify/lib/*.test.ts",
+		"typecheck": "tsc -p netlify/tsconfig.json"
 	},
 	"devDependencies": {
 		"@astrojs/lit": "^4.3.0",
@@ -25,16 +27,20 @@
 		"@iconify-json/line-md": "^1.2.11",
 		"@iconify-json/mdi": "^1.2.3",
 		"@tailwindcss/vite": "^4.3.0",
+		"@types/node": "^22.20.7",
 		"@webcomponents/template-shadowroot": "^0.2.1",
 		"astro": "^4.16.0",
 		"date-fns": "^4.1.0",
 		"lit": "^3.2.0",
 		"prettier": "^3.3.0",
 		"prettier-plugin-astro": "^0.14.0",
-		"tailwindcss": "^4.3.0"
+		"tailwindcss": "^4.3.0",
+		"typescript": "~6.0.3"
 	},
 	"dependencies": {
 		"@astrojs/partytown": "^2.1.0",
+		"@netlify/blobs": "^11.1.12",
+		"@netlify/functions": "^6.1.2",
 		"astro-analytics": "^2.7.0",
 		"astro-compress": "^2.3.0",
 		"astro-critters": "^2.2.0",
