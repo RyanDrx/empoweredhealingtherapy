@@ -1,0 +1,15 @@
+{
+	// The Netlify function and its library are Node code outside the Astro pages: Astro's strict
+	// tsconfig gives them the same compiler settings, this file adds Node types and names the files
+	// so `npm run typecheck` (tsc -p netlify/tsconfig.json) can find them.
+	"extends": "astro/tsconfigs/strict",
+	"compilerOptions": {
+		"noEmit": true,
+		"allowImportingTsExtensions": true,
+		"module": "ESNext",
+		"moduleResolution": "bundler",
+		"noUncheckedIndexedAccess": true,
+		"types": ["node"]
+	},
+	"include": ["./**/*.ts", "./**/*.mts"]
+}
