@@ -35,6 +35,7 @@ const goals = [
 				alt="A child's therapy room with toys arranged on a low shelf"
 				id="play-therapy-hero-image"
 				loading="eager"
+				fetchpriority="high"
 			/>
 		</picture>
 	</TextAndImageHero>
@@ -69,7 +70,9 @@ const goals = [
 				width="600"
 				height="600"
 				src="/assets/images/play-therapy-toys.webp"
-				alt="Sand tray and small toys used in play therapy sessions"
+				alt="A child and an adult building with wooden blocks on the floor"
+				loading="lazy"
+				decoding="async"
 			/>
 		</picture>
 		<div slot="text-container">
