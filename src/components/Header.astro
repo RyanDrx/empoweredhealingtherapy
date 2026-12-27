@@ -134,7 +134,7 @@ const currentSlug = pathname.endsWith('/') && pathname.length > 1
 		display: grid;
 		grid-template-columns: auto 1fr auto;
 		align-items: center;
-		gap: 1.5rem;
+		gap: 0.75rem;
 		min-height: var(--navbar-height);
 	}
 
@@ -153,8 +153,11 @@ const currentSlug = pathname.endsWith('/') && pathname.length > 1
 
 	nav ul {
 		display: flex;
+		/* wrap to two rows when the links don't fit beside the logo and button */
+		flex-wrap: wrap;
+		justify-content: center;
 		align-items: center;
-		gap: 0.25rem;
+		gap: 0 0.25rem;
 		margin: 0;
 		padding: 0;
 		list-style: none;
@@ -226,6 +229,13 @@ const currentSlug = pathname.endsWith('/') && pathname.length > 1
 
 	.site-header__menu-btn:hover {
 		background-color: var(--paper-2);
+	}
+
+	/* too narrow for one row of links: split them 4 + 3 instead of leaving one alone */
+	@media screen and (min-width: 1181px) and (max-width: 1430px) {
+		nav ul {
+			max-width: 34rem;
+		}
 	}
 
 	@media screen and (max-width: 1180px) {
