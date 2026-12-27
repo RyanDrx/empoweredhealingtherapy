@@ -71,9 +71,10 @@ for (const para of aboutParagraphs) {
 				width="828"
 				height="414"
 				src="/assets/images/about-me-hero.webp"
-				alt="Portrait of Meaghan Trezza"
+				alt="A wide, old tree with spreading branches in a green forest"
 				id="about-hero-image"
 				loading="eager"
+				fetchpriority="high"
 			/>
 		</picture>
 	</HeroSection>
@@ -131,7 +132,9 @@ for (const para of aboutParagraphs) {
 				width="800"
 				height="800"
 				src="/assets/images/home-portrait.webp"
-				alt="Meaghan in her therapy office"
+				alt="Meaghan Trezza outdoors, smiling, with trees behind her"
+				loading="lazy"
+				decoding="async"
 			/>
 		</picture>
 	</StickyTextImageSection>
@@ -143,6 +146,8 @@ for (const para of aboutParagraphs) {
 					<img
 						src="/assets/images/basil.webp"
 						alt="Basil the therapy dog"
+						loading="lazy"
+						decoding="async"
 						width="400"
 						height="400"
 					/>
