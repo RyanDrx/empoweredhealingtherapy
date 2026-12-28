@@ -15,7 +15,7 @@
 		"build": "astro build",
 		"preview": "astro preview",
 		"format": "npx prettier -w .",
-		"test": "node --test netlify/lib/*.test.ts",
+		"test": "node --test netlify/lib/*.test.ts src/utils/*.test.ts",
 		"typecheck": "tsc -p netlify/tsconfig.json"
 	},
 	"devDependencies": {

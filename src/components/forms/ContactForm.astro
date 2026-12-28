@@ -34,12 +34,14 @@ const selectOptions = [
 		value="New Inquiry from EmpoweredHealingWa.com!"
 	/>
 
+	<p class="contact-form__note">Fields marked * are required.</p>
+
 	<div class="contact-form__row">
-		<FormInput type="text" label="Your name" name="Name" placeholder="" required />
-		<FormInput type="tel" label="Phone" name="Phone" placeholder="" required />
+		<FormInput type="text" label="Your name" name="Name" placeholder="" autocomplete="name" required />
+		<FormInput type="tel" label="Phone" name="Phone" placeholder="" autocomplete="tel" required />
 	</div>
 
-	<FormInput type="email" label="Email" name="Email" placeholder="" required />
+	<FormInput type="email" label="Email" name="Email" placeholder="" autocomplete="email" required />
 
 	<FormSelect
 		label="How did you hear about me?"
@@ -108,14 +110,12 @@ const selectOptions = [
 	.contact-form :global(textarea),
 	.contact-form :global(select) {
 		padding: 0.75rem 0.85rem;
-		border: 1px solid var(--line);
+		border: 1px solid var(--ink-faint);
 		border-radius: var(--radius-sm);
 		background: var(--paper);
 		color: var(--ink);
 		font-family: var(--font-body);
 		font-size: var(--step-0);
-		transition: border-color var(--theme-transition),
-			box-shadow var(--theme-transition);
 	}
 
 	.contact-form :global(input::placeholder),
@@ -126,9 +126,8 @@ const selectOptions = [
 	.contact-form :global(input:focus),
 	.contact-form :global(textarea:focus),
 	.contact-form :global(select:focus) {
-		outline: none;
-		border-color: var(--clay);
-		box-shadow: 0 0 0 3px oklch(56% 0.135 38 / 0.18);
+		outline: 2px solid var(--clay);
+		outline-offset: 2px;
 	}
 
 	.contact-form :global(textarea) {

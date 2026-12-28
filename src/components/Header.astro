@@ -8,47 +8,66 @@ const currentSlug = pathname.endsWith('/') && pathname.length > 1
 	: pathname;
 ---
 
-<script type="module">
-	const bodyElement = document.querySelector('body');
-	const menuButton = document.querySelector('#menuButton');
-	const navHeader = document.querySelector('#navHeader');
-	const menuButtonIconHam = document.querySelector('#menuButtonIconHam');
-	const menuButtonIconClose = document.querySelector('#menuButtonIconClose');
+<script>
+	import { setMenuOpen } from '../utils/menu';
+
+	function expectEl(selector: string): HTMLElement {
+		const el = document.querySelector<HTMLElement>(selector);
+		if (!el) throw new Error(`Unknown element: ${selector}`);
+		return el;
+	}
+
+	const header = expectEl('#navHeader');
+	const button = expectEl('#menuButton');
+	const parts = {
+		header,
+		button,
+		iconOpen: expectEl('#menuButtonIconHam'),
+		iconClose: expectEl('#menuButtonIconClose'),
+		behind: [...document.body.children].filter((el) => !el.contains(header)),
+	};
+	const body = document.body;
 	let scrollPosition = 0;
 
-	menuButton.addEventListener('click', toggleMenu);
+	const isOpen = () => header.hasAttribute('mobile-menu-open');
 
-	function toggleMenu() {
-		menuButtonIconHam.toggleAttribute('hidden');
-		menuButtonIconClose.toggleAttribute('hidden');
+	function toggleMenu(open: boolean) {
+		if (open === isOpen()) return;
+		setMenuOpen(parts, open);
 
-		const isOpen = navHeader.hasAttribute('mobile-menu-open');
-
-		if (isOpen) {
-			menuButton.title = 'Open Main Menu';
-			menuButton.setAttribute('aria-expanded', 'false');
-			bodyElement.style.removeProperty('overflow');
-			bodyElement.style.removeProperty('position');
-			bodyElement.style.removeProperty('top');
-			bodyElement.style.removeProperty('width');
-			window.scrollTo(0, scrollPosition);
+		if (open) {
+			scrollPosition = window.scrollY;
+			body.style.overflow = 'hidden';
+			body.style.position = 'fixed';
+			body.style.top = `-${String(scrollPosition)}px`;
+			body.style.width = '100%';
 		} else {
-			menuButton.title = 'Close Main Menu';
-			menuButton.setAttribute('aria-expanded', 'true');
-			scrollPosition = window.pageYOffset;
-			bodyElement.style.overflow = 'hidden';
-			bodyElement.style.position = 'fixed';
-			bodyElement.style.top = `-${scrollPosition}px`;
-			bodyElement.style.width = '100%';
+			body.style.removeProperty('overflow');
+			body.style.removeProperty('position');
+			body.style.removeProperty('top');
+			body.style.removeProperty('width');
+			window.scrollTo(0, scrollPosition);
 		}
-
-		navHeader.toggleAttribute('mobile-menu-open');
 	}
+
+	button.addEventListener('click', () => {
+		toggleMenu(!isOpen());
+	});
+
+	document.addEventListener('keydown', (event) => {
+		if (event.key !== 'Escape' || !isOpen()) return;
+		toggleMenu(false);
+		button.focus();
+	});
+
+	// the menu button is hidden at desktop width, so a menu left open would lock the page
+	window.matchMedia('(min-width: 1181px)').addEventListener('change', (event) => {
+		if (event.matches) toggleMenu(false);
+	});
 
 	// subtle header state on scroll
 	const onScroll = () => {
-		if (window.scrollY > 8) navHeader.setAttribute('data-scrolled', 'true');
-		else navHeader.removeAttribute('data-scrolled');
+		header.toggleAttribute('data-scrolled', window.scrollY > 8);
 	};
 	window.addEventListener('scroll', onScroll, { passive: true });
 	onScroll();
@@ -66,7 +85,8 @@ const currentSlug = pathname.endsWith('/') && pathname.length > 1
 		<button
 			id="menuButton"
 			class="site-header__menu-btn"
-			title="Open Main Menu"
+			type="button"
+			aria-label="Open main menu"
 			aria-controls="primary-nav"
 			aria-expanded="false"
 		>
@@ -91,7 +111,7 @@ const currentSlug = pathname.endsWith('/') && pathname.length > 1
 								const isActive = currentSlug === slug;
 								return (
 									<li class={isActive ? 'is-active' : ''}>
-										<a href={navItem.slug}>{navItem.title}</a>
+										<a href={navItem.slug} aria-current={isActive ? 'page' : undefined}>{navItem.title}</a>
 									</li>
 								);
 							})}

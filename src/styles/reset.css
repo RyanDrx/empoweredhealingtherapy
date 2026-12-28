@@ -30,6 +30,11 @@ html:focus-within {
 	scroll-behavior: smooth;
 }
 
+/* keep anchor targets clear of the sticky header */
+html {
+	scroll-padding-top: calc(var(--navbar-height) + 1.5rem);
+}
+
 /* Set core body defaults */
 body {
 	min-height: 100vh;
