@@ -3,7 +3,7 @@
 	/* Ink scale — warm-leaning neutrals on top of paper */
 	--ink:         oklch(22% 0.025 55);
 	--ink-muted:   oklch(45% 0.022 55);
-	--ink-faint:   oklch(60% 0.018 60);
+	--ink-faint:   oklch(52% 0.018 60);
 
 	/* Paper scale — warm cream surfaces */
 	--paper:       oklch(96.5% 0.015 75);
@@ -13,7 +13,7 @@
 	--line-strong: oklch(70% 0.025 55);
 
 	/* Clay — primary action color */
-	--clay:        oklch(56% 0.135 38);
+	--clay:        oklch(54% 0.135 38);
 	--clay-deep:   oklch(42% 0.13 35);
 	--clay-soft:   oklch(88% 0.04 32);
 	--clay-ink:    oklch(28% 0.07 35);

@@ -56,7 +56,7 @@ const linkResources = resources.filter((r) => !(r.resourceLink.includes('youtube
 					{videoResources.map((resource: Resource) => (
 						<article class="video-card">
 							<div class="video-card__media">
-								<YouTubeEmbed url={resource.resourceLink} />
+								<YouTubeEmbed url={resource.resourceLink} title={resource.title} />
 							</div>
 							<div class="video-card__body">
 								<h3>{resource.title}</h3>

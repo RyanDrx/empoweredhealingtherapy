@@ -1,15 +1,17 @@
 ---
-const { type = 'text', label, name, placeholder, required } = Astro.props;
+const { type = 'text', label, name, placeholder, required, autocomplete } = Astro.props;
+// ids can't contain spaces; the name stays as Netlify Forms knows it
+const id = name.replace(/\s+/g, '-');
 ---
 
 <div class="form-field__container">
 	{label && (
-		<label for={name}>
+		<label for={id}>
 			{label}
 			{required && <span class="form-field__required" aria-hidden="true">*</span>}
 		</label>
 	)}
-	<input type={type} id={name} name={name} placeholder={placeholder} required={required} />
+	<input type={type} id={id} name={name} placeholder={placeholder} required={required} autocomplete={autocomplete} />
 </div>
 
 <style>

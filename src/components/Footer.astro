@@ -54,7 +54,7 @@ const year = new Date().getFullYear();
 				<nav class="site-footer__nav" aria-label="Footer">
 					{footerLists.map((list) => (
 						<div class="site-footer__col">
-							{list.title && <h6 class="site-footer__col-title">{list.title}</h6>}
+							{list.title && <h2 class="site-footer__col-title">{list.title}</h2>}
 							<ul>
 								{list.items.map((item) => (
 									<li><a href={item.slug}>{item.title}</a></li>
@@ -167,8 +167,17 @@ const year = new Date().getFullYear();
 		padding-top: 0.5rem;
 	}
 
-	.site-footer__col h6 {
+	/* an h2 for the outline, styled as the small label it was */
+	.site-footer__col-title {
 		margin: 0 0 1rem;
+		font-family: var(--font-body);
+		font-size: var(--step-0);
+		font-weight: 600;
+		font-variation-settings: normal;
+		line-height: 1.55;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--ink-muted);
 	}
 
 	.site-footer__col ul {
