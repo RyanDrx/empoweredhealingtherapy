@@ -54,7 +54,9 @@ const selectOptions = [
 		placeholder="A sentence or two is plenty. I'll ask the rest on our call."
 	/>
 
-	<div data-netlify-recaptcha="true"></div>
+	<div class="contact-form__captcha">
+		<div data-netlify-recaptcha="true"></div>
+	</div>
 	<Button>Send message</Button>
 	<p class="contact-form__note">
 		I'll reply within one business day. For after-hours crisis, call or text <a href="tel:988">988</a>.
@@ -81,6 +83,11 @@ const selectOptions = [
 		display: grid;
 		grid-template-columns: 1fr 1fr;
 		gap: 1rem;
+	}
+
+	/* reCAPTCHA is a fixed 304x78 box: hold its height before it loads */
+	.contact-form__captcha {
+		min-height: 78px;
 	}
 
 	.contact-form :global(.form-field__container) {
@@ -168,6 +175,20 @@ const selectOptions = [
 		.contact-form :global(.btn) {
 			justify-self: stretch;
 			width: 100%;
+		}
+	}
+
+	/* below 400px the card is narrower than the widget: shrink it to fit */
+	@media (max-width: 400px) {
+		.contact-form__captcha {
+			overflow: hidden;
+			height: 59px;
+			min-height: 0;
+		}
+
+		.contact-form__captcha :global(.g-recaptcha) {
+			transform: scale(0.75);
+			transform-origin: 0 0;
 		}
 	}
 </style>
