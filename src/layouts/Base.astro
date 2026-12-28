@@ -14,6 +14,7 @@ const canonical = seo?.canonicalURL || `${settings.url}${Astro.url.pathname}`;
 
 <html lang="en">
 	<head>
+		<BaseHead {...seo} />
 		<!-- Hotjar Tracking Code for https://www.empoweredhealingwa.com -->
 		<script type="text/javascript">
 			(function (h, o, t, j, a, r) {
@@ -48,7 +49,6 @@ const canonical = seo?.canonicalURL || `${settings.url}${Astro.url.pathname}`;
 
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<BaseHead {...seo} />
 	</head>
 	<body>
 		<!-- Google Tag Manager (noscript) -->

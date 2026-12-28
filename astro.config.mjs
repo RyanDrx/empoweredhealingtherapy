@@ -7,6 +7,12 @@ import robotsTxt from 'astro-robots-txt';
 import partytown from '@astrojs/partytown';
 import tailwindcss from '@tailwindcss/vite';
 import { writeFile } from 'node:fs/promises';
+import assert from 'node:assert/strict';
+
+// Pages kept out of the sitemap. Each also sends noindex (meta tag, or X-Robots-Tag in netlify.toml).
+const NOT_IN_SITEMAP = /\/(admin|contact-thank-you)\/$/;
+assert.ok(NOT_IN_SITEMAP.test('https://www.empoweredhealingwa.com/admin/'));
+assert.ok(!NOT_IN_SITEMAP.test('https://www.empoweredhealingwa.com/contact/'));
 
 /** IndexNow keys: 8 to 128 characters of a-z, A-Z, 0-9 and dashes (netlify/lib/indexnow.ts checks the same). */
 const INDEXNOW_KEY_SHAPE = /^[A-Za-z0-9-]{8,128}$/;
@@ -28,15 +34,14 @@ export default defineConfig({
 	// Your public domain, e.g.: https://my-site.dev/. Used to generate sitemaps and canonical URLs.
 	integrations: [
 		sitemap({
+			filter: (page) => !NOT_IN_SITEMAP.test(page),
 			// Force single sitemap file instead of sitemap-index
 			entryLimit: 50000, // This sets a high limit to keep everything in one file
 			// OR you can set it to a lower number if you want multiple files
 		}),
 		mdx(),
 		lit(),
-		robotsTxt({
-			sitemapBaseFileName: 'sitemap',
-		}),
+		robotsTxt(),
 		partytown({
 			// Adds dataLayer.push as a forwarding-event.
 			config: {
