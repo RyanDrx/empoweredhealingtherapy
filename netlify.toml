@@ -9,6 +9,28 @@
 [functions]
   node_bundler = "esbuild"
 
+# Baseline security headers for every response
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    # other sites may not show these pages inside a frame
+    Content-Security-Policy = "frame-ancestors 'self'"
+
+# Astro puts a content hash in these file names, so they never change
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Images and fonts keep their names when replaced: cache for a day only
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
 # The CMS login is not a page for search results
 [[headers]]
   for = "/admin/*"
