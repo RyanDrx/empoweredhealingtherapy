@@ -9,6 +9,12 @@
 [functions]
   node_bundler = "esbuild"
 
+# The CMS login is not a page for search results
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
 # Redirect sitemap.xml to sitemap-index.xml for compatibility
 [[redirects]]
   from = "/sitemap.xml"

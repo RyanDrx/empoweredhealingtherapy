@@ -6,6 +6,7 @@ import Layout from '../layouts/Page.astro';
 const seo = {
 	title: 'Page not found | Empowered Healing Counseling',
 	description: 'The page you were looking for does not exist.',
+	noindex: true,
 };
 ---
 
@@ -17,9 +18,9 @@ const seo = {
 			<p>It may have been moved or renamed. Here are a few places you can pick up the thread.</p>
 			<ul class="not-found__links">
 				<li><a href="/">Home</a></li>
-				<li><a href="/about">About Meaghan</a></li>
-				<li><a href="/somatic-experiencing">Somatic Experiencing</a></li>
-				<li><a href="/contact">Contact</a></li>
+				<li><a href="/about/">About Meaghan</a></li>
+				<li><a href="/somatic-experiencing/">Somatic Experiencing</a></li>
+				<li><a href="/contact/">Contact</a></li>
 			</ul>
 			<div class="not-found__cta">
 				<Button href="/">Return home</Button>

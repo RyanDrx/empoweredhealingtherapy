@@ -5,13 +5,13 @@ Empowered Healing Counseling is a private therapy practice website for Meaghan T
 ## Important Pages
 
 - Home: https://www.empoweredhealingwa.com/
-- About: https://www.empoweredhealingwa.com/about
-- Contact: https://www.empoweredhealingwa.com/contact
-- Rates and Insurance: https://www.empoweredhealingwa.com/rates-and-insurance
-- Somatic Experiencing: https://www.empoweredhealingwa.com/somatic-experiencing
-- Play Therapy: https://www.empoweredhealingwa.com/play-therapy
-- Couples Counseling: https://www.empoweredhealingwa.com/couples-counseling
-- Resources: https://www.empoweredhealingwa.com/resources
+- About: https://www.empoweredhealingwa.com/about/
+- Contact: https://www.empoweredhealingwa.com/contact/
+- Rates and Insurance: https://www.empoweredhealingwa.com/rates-and-insurance/
+- Somatic Experiencing: https://www.empoweredhealingwa.com/somatic-experiencing/
+- Play Therapy: https://www.empoweredhealingwa.com/play-therapy/
+- Couples Counseling: https://www.empoweredhealingwa.com/couples-counseling/
+- Resources: https://www.empoweredhealingwa.com/resources/
 
 ## Services and Topics
 

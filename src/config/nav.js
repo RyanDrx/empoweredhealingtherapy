@@ -5,30 +5,30 @@ export const nav = [
 	},
 	{
 		title: 'About',
-		slug: '/about',
+		slug: '/about/',
     },
 	{
 		title: 'Somatic Experiencing',
-		slug: '/somatic-experiencing',
+		slug: '/somatic-experiencing/',
 	},
 	{
 		title: 'Play Therapy',
-		slug: '/play-therapy',
+		slug: '/play-therapy/',
 	},
 	{
 		title: 'Couples Counseling',
-		slug: '/couples-counseling',
+		slug: '/couples-counseling/',
 	},
 	{
 		title: 'Rates & Insurance',
-		slug: '/rates-and-insurance',
+		slug: '/rates-and-insurance/',
 	},
     {
         title: 'Resources',
-        slug: '/resources',
+        slug: '/resources/',
     }
 	// {
 	// 	title: 'Contact',
-	// 	slug: '/contact',
+	// 	slug: '/contact/',
 	// },
 ];
