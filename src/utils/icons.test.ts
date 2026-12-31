@@ -10,7 +10,7 @@ test('expectIcon returns the shape of an icon from each set', () => {
 });
 
 test('expectIcon throws on an unknown icon, set or malformed name', () => {
-	for (const name of ['line-md:not-an-icon', 'nope:menu', 'menu', '', 'mdi:constructor']) {
+	for (const name of ['line-md:not-an-icon', 'nope:menu', 'menu', '', 'mdi:constructor', 'line-md:menu:typo', 'line-md:menu:']) {
 		assert.throws(() => expectIcon(name), new Error(`Unknown icon: ${name}`));
 	}
 });

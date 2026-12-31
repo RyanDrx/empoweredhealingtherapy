@@ -17,8 +17,9 @@ export interface IconShape {
  * the build instead of printing an empty icon.
  */
 export function expectIcon(name: string): IconShape {
-	const [prefix, key] = name.split(':');
-	const set = sets.find((s) => s.prefix === prefix);
+	const [prefix, key, extra] = name.split(':');
+	// a third segment ("mdi:brain:x") is a malformed name, not the icon before it
+	const set = extra === undefined ? sets.find((s) => s.prefix === prefix) : undefined;
 	// shortcut: aliases (renamed or rotated icons) are not resolved; add that if one is ever needed
 	const icon = set && key !== undefined && Object.hasOwn(set.icons, key) ? set.icons[key] : undefined;
 	if (!set || !icon) throw new Error(`Unknown icon: ${name}`);
