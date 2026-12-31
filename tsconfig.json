@@ -1,12 +1,9 @@
 {
+	"extends": "astro/tsconfigs/strictest",
 	"compilerOptions": {
-		"target": "ESNext",
-		"module": "ESNext",
-		"moduleResolution": "node",
-		"experimentalDecorators": true,
-		"allowSyntheticDefaultImports": true,
-		"useDefineForClassFields": false,
-		// Add type definitions for our Vite runtime.
-		"types": ["vite/client"]
-	}
+		// the node:test files import their subject as "./x.ts", which Node needs to run them
+		"allowImportingTsExtensions": true
+	},
+	"include": [".astro/types.d.ts", "src/**/*", "astro.config.mjs"],
+	"exclude": ["dist"]
 }

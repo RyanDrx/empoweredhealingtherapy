@@ -1,4 +1,14 @@
 ---
+interface Props {
+	href?: string;
+	unelevated?: boolean;
+	outlined?: boolean;
+	customIcon?: boolean;
+	onPrimary?: boolean;
+	newTab?: boolean;
+	target?: string;
+}
+
 const { href, unelevated, outlined, customIcon, onPrimary, newTab, target } =
 	Astro.props;
 

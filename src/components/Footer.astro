@@ -1,6 +1,13 @@
 ---
 import Icon from './Icon.astro';
 import Container from './Container.astro';
+import type { FooterList, FooterSocial } from '../config/footer';
+
+interface Props {
+	footerSocials: FooterSocial[];
+	footerLists: FooterList[];
+	copyrightName: string;
+}
 
 const { footerSocials, footerLists, copyrightName } = Astro.props;
 const hasSocials = Array.isArray(footerSocials) && footerSocials.length > 0;

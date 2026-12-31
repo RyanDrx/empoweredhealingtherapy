@@ -1,4 +1,9 @@
-export const nav = [
+export interface NavItem {
+	title: string;
+	slug: string;
+}
+
+export const nav: NavItem[] = [
 	{
 		title: 'Home',
 		slug: '/',

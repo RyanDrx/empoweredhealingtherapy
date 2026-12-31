@@ -1,4 +1,15 @@
 ---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props {
+	type?: HTMLAttributes<'input'>['type'];
+	label: string;
+	name: string;
+	placeholder?: string;
+	required?: boolean;
+	autocomplete?: string;
+}
+
 const { type = 'text', label, name, placeholder, required, autocomplete } = Astro.props;
 // ids can't contain spaces; the name stays as Netlify Forms knows it
 const id = name.replace(/\s+/g, '-');

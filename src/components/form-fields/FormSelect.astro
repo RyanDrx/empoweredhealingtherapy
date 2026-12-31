@@ -1,4 +1,11 @@
 ---
+interface Props {
+	label: string;
+	name: string;
+	options: string[];
+	required?: boolean;
+}
+
 const { label, name, options, required } = Astro.props;
 // ids can't contain spaces; the name stays as Netlify Forms knows it
 const id = name.replace(/\s+/g, '-');

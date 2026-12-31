@@ -1,6 +1,11 @@
 ---
 import Container from '../Container.astro';
 
+interface Props {
+	narrow?: boolean;
+	class?: string;
+}
+
 const { narrow, class: className } = Astro.props;
 ---
 

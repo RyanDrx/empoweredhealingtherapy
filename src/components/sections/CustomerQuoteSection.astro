@@ -1,6 +1,11 @@
 ---
 import Container from '../Container.astro';
 
+interface Props {
+	quoteText: string;
+	customerName: string;
+}
+
 const { quoteText, customerName } = Astro.props;
 ---
 
