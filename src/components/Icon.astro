@@ -1,4 +1,6 @@
 ---
+import { expectIcon } from '../utils/icons';
+
 export interface Props {
   name: string;
   width?: string;
@@ -6,11 +8,23 @@ export interface Props {
   class?: string;
 }
 
-const { name, width, height, class: className } = Astro.props;
+const { name, width = '1em', height = '1em', class: className } = Astro.props;
+const icon = expectIcon(name);
 ---
 
-<iconify-icon icon={name} width={width} height={height} class={className}></iconify-icon>
+<svg
+  class:list={['icon', className]}
+  width={width}
+  height={height}
+  viewBox={`0 0 ${String(icon.width)} ${String(icon.height)}`}
+  aria-hidden="true"
+  focusable="false"
+  set:html={icon.body}
+/>
 
-<script>
-  import 'iconify-icon';
-</script>
+<style>
+  /* same box as the iconify-icon element it replaces */
+  .icon {
+    display: inline-block;
+  }
+</style>

@@ -196,12 +196,12 @@ const linkResources = resources.filter((r) => !(r.resourceLink.includes('youtube
 		max-width: 60ch;
 	}
 
-	.link-row__arrow :global(iconify-icon) {
+	.link-row__arrow :global(.icon) {
 		color: var(--clay);
 		transition: transform var(--theme-transition);
 	}
 
-	.link-row a:hover .link-row__arrow :global(iconify-icon) {
+	.link-row a:hover .link-row__arrow :global(.icon) {
 		transform: translate(3px, -3px);
 	}
 
