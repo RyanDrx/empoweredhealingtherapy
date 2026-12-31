@@ -1,6 +1,19 @@
-export const footerSocials = [];
+import type { NavItem } from './nav';
 
-export const footerLists = [
+export interface FooterSocial {
+	name: string;
+	url: string;
+	icon: string;
+}
+
+export interface FooterList {
+	title: string;
+	items: NavItem[];
+}
+
+export const footerSocials: FooterSocial[] = [];
+
+export const footerLists: FooterList[] = [
 	{
 		title: 'Practice',
 		items: [

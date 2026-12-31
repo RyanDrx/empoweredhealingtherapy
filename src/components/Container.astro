@@ -1,4 +1,13 @@
 ---
+export interface Props {
+	narrow?: boolean;
+	wide?: boolean;
+	prose?: boolean;
+	hidden?: boolean;
+	as?: string;
+	class?: string;
+}
+
 const { narrow, wide, prose, hidden, as = 'div', class: className = '' } = Astro.props;
 const Tag = as;
 

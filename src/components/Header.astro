@@ -1,6 +1,12 @@
 ---
+interface Props {
+	navData: NavItem[];
+	rightMenu?: boolean;
+}
+
 const { navData, rightMenu } = Astro.props;
 import Icon from './Icon.astro';
+import type { NavItem } from '../config/nav';
 
 const pathname = new URL(Astro.request.url).pathname;
 const currentSlug = pathname.endsWith('/') && pathname.length > 1

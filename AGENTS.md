@@ -8,11 +8,11 @@ This repository is an Astro site for Empowered Healing Counseling. The canonical
 
 - Install dependencies: `npm install`
 - Start local development: `npm run dev`
-- Build: `npm run build`
+- Build: `npm run build` runs the typecheck and the tests first, then builds. A type error or a failing test stops the build, on Netlify too.
 - Preview build: `npm run preview`
 - Format: `npm run format`
-- Test: `npm test` runs the node:test suites under `netlify/lib/` (Node 22+ strips the types itself). There are no tests for the pages or components.
-- Typecheck the Netlify function: `npm run typecheck`
+- Test: `npm test` runs the node:test suites under `netlify/lib/` and `src/utils/` (Node 22+ strips the types itself). There are no tests for the pages or components.
+- Typecheck: `npm run typecheck` runs `astro check` on `src/` (root `tsconfig.json`, Astro's strictest preset) and `tsc` on the Netlify function. `@astrojs/language-server` is pinned in `overrides` because newer releases need Astro 5; drop the pin when Astro is upgraded.
 
 Use the root directory for all commands.
 

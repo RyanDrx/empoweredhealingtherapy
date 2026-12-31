@@ -7,13 +7,13 @@ import type { Props as BaseHeadProps } from '../components/head/BaseHead.astro';
 import Logo from '../components/Logo.astro';
 import settings from '../config/settings';
 import { footerLists, footerSocials } from '../config/footer';
-import { nav } from '../config/nav.js';
+import { nav } from '../config/nav';
 
 export interface Props {
-	seo?: BaseHeadProps;
+	seo?: BaseHeadProps | undefined;
 }
 
-const { seo } = Astro.props as Props;
+const { seo } = Astro.props;
 ---
 
 <Layout {seo}>
