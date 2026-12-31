@@ -1,6 +1,5 @@
 ---
 import settings from '../../config/settings.js';
-import ThemeProvider from '../theme-switcher/ThemeProvider.astro';
 
 import '../../styles/index.css';
 
@@ -99,8 +98,5 @@ const structuredData = {
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={image} />
 <meta name="google-site-verification" content="t7iM3OQB3RG4qsZ4pph12u4gMyVEeYn1kiMw3Kud6Bk" />
-
-<!-- For Demonstration of the themes -->
-{settings.enableThemeSwitcher && <ThemeProvider />}
 
 {!noindex && <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />}

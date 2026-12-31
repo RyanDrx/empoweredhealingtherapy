@@ -1,7 +1,5 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import mdx from '@astrojs/mdx';
-import lit from '@astrojs/lit';
 import NetlifyCMS from 'astro-netlify-cms';
 import robotsTxt from 'astro-robots-txt';
 import partytown from '@astrojs/partytown';
@@ -39,8 +37,6 @@ export default defineConfig({
 			entryLimit: 50000, // This sets a high limit to keep everything in one file
 			// OR you can set it to a lower number if you want multiple files
 		}),
-		mdx(),
-		lit(),
 		robotsTxt(),
 		partytown({
 			// Adds dataLayer.push as a forwarding-event.
