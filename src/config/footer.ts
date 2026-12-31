@@ -34,7 +34,7 @@ export const footerLists: FooterList[] = [
 	{
 		title: 'Get Started',
 		items: [
-			{ title: 'Free 15-min consult', slug: '/contact/' },
+			{ title: 'Free 20-min consult', slug: '/contact/' },
 			{ title: 'Client portal', slug: 'https://www.therapyportal.com/p/empowered98403/' },
 		],
 	},
